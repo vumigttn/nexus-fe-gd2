@@ -42,13 +42,18 @@ const data = {
   navMain: [
     {
       title: "Dashboard",
-      url: "#",
+      url: "/dashboard",
       icon: <LayoutDashboardIcon />,
     },
     {
       title: "Lifecycle",
       url: "#",
       icon: <ListIcon />,
+    },
+    {
+      title: "Cổ phiếu",
+      url: "/stocks",
+      icon: <DatabaseIcon />,
     },
     {
       title: "Analytics",
