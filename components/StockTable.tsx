@@ -1,9 +1,11 @@
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
+import EmptyState from "@/components/EmptyState";
+import ErrorState from "@/components/ErrorState";
+import LoadingState from "@/components/LoadingState";
 import { PaginationBar } from "@/components/PaginationBar";
 import { StockToolbar } from "@/components/StockToolbar";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useStockOverview, useStockQuery } from "@/hooks/useStockQuery";
@@ -46,16 +48,24 @@ function StocksList() {
       />
 
       {isError && (
-        <div className="flex flex-wrap items-center gap-3 rounded-lg border px-4 py-3 text-sm" role="alert">
-          <p className="text-destructive">Không tải được danh sách cổ phiếu.</p>
-          <Button type="button" variant="outline" onClick={() => void refetch()}>Thử lại</Button>
-        </div>
+        <ErrorState
+          message="Không tải được danh sách cổ phiếu."
+          label="Thử lại"
+          onRetry={() => void refetch()}
+        />
       )}
 
       <div aria-busy={loading}>
-        {loading && <p className="px-4 py-6 text-sm text-muted-foreground" role="status">Đang tải cổ phiếu...</p>}
-        {!loading && data?.items.length === 0 && (
-          <p className="px-4 py-6 text-sm text-muted-foreground" role="status">Không tìm thấy cổ phiếu.</p>
+        {loading && <LoadingState variant="skeleton-table" rows={6} columns={7} />}
+        {!loading && !isError && data?.items.length === 0 && (
+          <EmptyState
+            message="Không tìm thấy cổ phiếu phù hợp."
+            label="Thử lại"
+            onRetry={() => {
+              setSearch("");
+              resetFilters();
+            }}
+          />
         )}
         {!loading && data && data.items.length > 0 && (
           <div className="rounded-lg border">
