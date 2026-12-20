@@ -1,6 +1,6 @@
 import { QueryProvider } from "@/components/query-provider";
 import { ThemeProvider } from "@/components/theme-provider";
-
+import { ChatBox } from "@/components/chatbox";
 import { Inter } from "next/font/google";
 import "./globals.css";
 
@@ -24,7 +24,10 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <QueryProvider>{children}</QueryProvider>
+          <QueryProvider>
+            {children}
+            <ChatBox />
+          </QueryProvider>
         </ThemeProvider>
       </body>
     </html>
