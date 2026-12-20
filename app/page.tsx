@@ -12,6 +12,8 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { StockListSearch } from "@/components/StockListSearch";
+import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import {
   TrendingUp,
   TrendingDown,
@@ -22,6 +24,7 @@ import {
   Flame,
   ArrowDownRight,
 } from "lucide-react";
+import StockSearch from "@/components/StockSearch";
 
 export default function OverviewDashboard() {
   const { data: metrics, isError: metricsError } = useStockOverview();
@@ -35,6 +38,9 @@ export default function OverviewDashboard() {
   return (
     <div className="container mx-auto p-6 space-y-8 min-h-screen bg-slate-50/50 dark:bg-slate-950">
       {/* 🟢 HEADER */}
+      <div>
+      <StockSearch stocks={stocks} />
+    </div>
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b pb-5">
         <div>
           <h1 className="text-3xl font-extrabold tracking-tight">

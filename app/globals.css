@@ -128,3 +128,18 @@
     @apply font-sans;
   }
 }
+
+@keyframes delayed-loading-appear {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.delayed-search-loading {
+  animation: delayed-loading-appear 0s 150ms both;
+}

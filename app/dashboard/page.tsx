@@ -16,6 +16,8 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { StockListSearch } from "@/components/StockListSearch";
+import { useDebouncedValue } from "@/hooks/use-debounced-value";
 import {
   TrendingUp,
   TrendingDown,
